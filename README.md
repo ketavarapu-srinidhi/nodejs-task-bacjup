@@ -1,7 +1,7 @@
 1. Install dependencies
 
 ```
-npm i
+rm -rf node_modules && npm i
 ```
 
 2. Start docker
