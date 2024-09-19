@@ -1,15 +1,16 @@
-version: '3'
+version: '3.8'
 services:
-  postgres-db:
-    image: "postgres:16"
-    container_name: "node-gmp-postgres-example"
-    environment:
-      - POSTGRES_USER=node_gmp
-      - POSTGRES_PASSWORD=password123
-      - POSTGRES_DB=node_gmp
-    restart: always
+  mongodb:
+    image: mongo:latest
+    container_name: node-gmp-mongodb-example
     ports:
-      - '5432:5432'
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: mongo_user
+      MONGO_INITDB_ROOT_PASSWORD: mongo_user_password
+      MONGO_INITDB_DATABASE: mongo_db
+    volumes:
+      - mongodb-data:/data/db
 
 volumes:
-  postgres-data:
+  mongodb-data:

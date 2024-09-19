@@ -18,7 +18,7 @@ npm test
 4. Stop container
 
 ```
-docker-compose stop
+docker-compose down -v
 ```
 
 5. Remove volumes

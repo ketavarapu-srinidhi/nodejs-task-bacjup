@@ -1,18 +1,18 @@
-import { AppDataSource } from '../typeorm.config';
 import { createUser, getUser, updateUser, deleteUser, getAllUsers } from '../repository/user';
-import { User } from '../entity/User';
+import { connect, disconnect } from '../db-connection';
+import User from '../models/User';
 
 describe('User Service', () => {
   beforeAll(async () => {
-    await AppDataSource.initialize();
+    await connect()
   });
   
   afterEach(async () => {
-    await AppDataSource.getRepository(User).clear();
+    await User.deleteMany({});
   });
   
   afterAll(async () => {
-    await AppDataSource.destroy();
+    await disconnect();
   });
 
   it('should create and get user by id', async () => {
