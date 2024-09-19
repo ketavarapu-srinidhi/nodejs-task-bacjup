@@ -15,14 +15,8 @@ docker-compose up -d
 npm test
 ```
 
-4. Stop container
+4. Stop & remove container
 
 ```
 docker-compose down -v
-```
-
-5. Remove volumes
-
-```
-docker volume postgres-data
 ```
