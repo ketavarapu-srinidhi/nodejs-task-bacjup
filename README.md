@@ -20,3 +20,9 @@ npm test
 ```
 docker-compose stop
 ```
+
+5. Remove volumes
+
+```
+docker volume postgres-data
+```
