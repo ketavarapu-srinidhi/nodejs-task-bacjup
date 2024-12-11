@@ -1,12 +1,10 @@
 import mongoose from 'mongoose';
-import { DB_CONNECTION_STRING, DB_USER, DB_PASSWORD } from './env';
+import { DB_CONNECTION_STRING } from './env';
 
 export const connect = async () => {
   try {
     await mongoose.connect(DB_CONNECTION_STRING, {
-      user: DB_USER,
-      pass: DB_PASSWORD,
-      authSource : "admin"
+      authSource: 'admin',
     });
     console.log('MongoDB connected successfully');
   } catch (error) {
