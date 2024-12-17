@@ -1,11 +1,15 @@
 {
-  "name": "nodejs-gmp-template-module-3-eventemitter-buffer-streams",
+  "name": "nodejs-gmp-module-3-eventemitter-buffer-streams",
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
-    "test": "jest"
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "pretest": "npm run build",
+    "lint": "./node_modules/.bin/eslint .",
+    "lint:fix": "npm run lint --fix"
   },
   "keywords": [],
   "author": "",
@@ -13,6 +17,7 @@
   "devDependencies": {
     "@tsconfig/node20": "^20.1.4",
     "@types/axios": "^0.14.0",
+    "@types/csvtojson": "^2.0.3",
     "@types/jest": "^29.5.5",
     "@types/node": "^20.14.9",
     "@typescript-eslint/eslint-plugin": "^7.15.0",
@@ -26,6 +31,7 @@
     "typescript": "^5.5.3"
   },
   "dependencies": {
-    "axios": "^1.7.2"
+    "axios": "^1.7.2",
+    "csvtojson": "^2.0.10"
   }
 }
