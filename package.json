@@ -4,8 +4,11 @@
   "description": "",
   "main": "",
   "scripts": {
-    "test": "jest test/index.test.ts  --reporters=default --reporters=jest-junit",
-    "build": "tsc"
+    "build": "tsc",
+    "test": "jest test/index.test.ts",
+    "coverage": "jest --coverage --coverageReporters=cobertura --coverageDirectory=.",
+    "lint": "./node_modules/.bin/eslint .",
+    "lint:fix": "npm run lint --fix"
   },
   "author": "",
   "license": "ISC",
