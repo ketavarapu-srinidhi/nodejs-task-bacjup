@@ -8,6 +8,9 @@
     "test": "jest",
     "test:coverage": "jest --coverage",
     "pretest": "npm run build",
+    "test:task-1": "jest test/task-1-event-emitter.test.ts",
+    "test:task-2": "jest test/task-2-with-time.test.ts",
+    "test:task-3": "jest test/task-3-export-csv-to-txt.test.ts",
     "lint": "./node_modules/.bin/eslint .",
     "lint:fix": "npm run lint --fix"
   },
