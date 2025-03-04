@@ -22,7 +22,7 @@ export const calculateDirectoryChecksum = async (directoryPath: string): Promise
           const content = await fs.readFile(filePath, 'utf8');
           return content;
         } catch {
-          return ''; // Ignore unreadable files
+          return ''; 
         }
       })
     );
@@ -35,9 +35,7 @@ export const calculateDirectoryChecksum = async (directoryPath: string): Promise
   }
 };
 
-/**
- * Retrieves the last backup's hash from the log file.
- */
+
 export const getLastBackupHash = async (logPath: string): Promise<string | null> => {
   try {
     const data = await fs.readFile(logPath, 'utf8');
@@ -46,13 +44,11 @@ export const getLastBackupHash = async (logPath: string): Promise<string | null>
     const match = lastLine?.match(/HASH: ([a-f0-9]+)/);
     return match ? match[1] : null;
   } catch {
-    return null; // If log file doesn't exist or is unreadable, return null
+    return null; 
   }
 };
 
-/**
- * Creates a compressed tar archive of the given directory.
- */
+
 export const createArchive = async (sourceDir: string, destinationDir: string): Promise<void> => {
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
   const backupFilePath = path.join(destinationDir, `backup-${timestamp}.tar.gz`);
@@ -71,9 +67,6 @@ export const createArchive = async (sourceDir: string, destinationDir: string): 
   }
 };
 
-/**
- * Runs the backup process, skipping if no changes are detected.
- */
 export const runBackup = async (sourceDir: string, destinationDir: string): Promise<void> => {
   try {
     const currentChecksum = await calculateDirectoryChecksum(sourceDir);
