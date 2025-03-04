@@ -1,0 +1,2 @@
+2025-03-04T10:23:00.833Z: SUCCESS: Backup created at src\test-destination\backup-2025-03-04T10-23-00-650Z.tar.gz, HASH: 185f8db32271fe25f561a6fc938b2e264306ec304eda518007d1764826381969
+2025-03-04T10:24:23.605Z: SUCCESS: Backup created at src\test-destination\backup-2025-03-04T10-24-23-461Z.tar.gz, HASH: 8d586f8b60df1ad7502b52fc50d2e0b6d0d9b5643875c054d821dfd8e6672bed
