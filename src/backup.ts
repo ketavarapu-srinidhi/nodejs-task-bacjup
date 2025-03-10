@@ -9,9 +9,7 @@ import { promisify } from 'util';
 const promisifiedExec = promisify(exec);
 const logFilePath: string = 'backup_log.txt';
 
-/**
- * Calculates a SHA-256 checksum for a given directory's contents.
- */
+
 export const calculateDirectoryChecksum = async (directoryPath: string): Promise<string> => {
   try {
     const files = await fs.readdir(directoryPath);
