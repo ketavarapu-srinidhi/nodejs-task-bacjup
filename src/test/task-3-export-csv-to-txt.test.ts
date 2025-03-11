@@ -58,19 +58,19 @@ describe('[Task 3] exportCsvToTxt', () => {
 
     expect(mockWriteData.trim()).toBe(expectedContent);
   });
-
   it('should throw an error when write file fails', async () => {
     const mockCSVData = 'Book;Author;Amount;Price\nThe Compound Effect;Darren Hardy;5;9,48';
     const mockReadStream = Readable.from([mockCSVData]);
     createReadStreamSpy.mockReturnValue(mockReadStream);
-
-    const mockErrorStream = new Writable({
-      write(chunk, encoding, callback) {
-        callback(new Error());
-      },
+  
+    const mockErrorStream = new Writable();
+    jest.spyOn(mockErrorStream, 'write').mockImplementation(() => {
+      mockErrorStream.emit('error', new Error('Write stream error'));
+      return false;
     });
+  
     createWriteStreamSpy.mockReturnValue(mockErrorStream);
-
-    await expect(exportCsvToTxt(CSV_PATH, TXT_PATH)).rejects.toThrow();
+  
+    await expect(exportCsvToTxt(CSV_PATH, TXT_PATH)).rejects.toThrow('Write stream error');
   });
 });
