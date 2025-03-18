@@ -6,15 +6,13 @@
   "scripts": {
     "build": "tsc",
     "test": "jest test/index.test.ts",
-    "coverage": "jest --coverage",
+    "coverage": "jest --coverage --coverageDirectory=output/coverage/jest",
     "lint": "./node_modules/.bin/eslint .",
     "lint:fix": "npm run lint --fix",
     "test:unit": "jest --testPathPattern=unit",
     "test:integration": "jest --testPathPattern=integration",
     "test:e2e": "jest --testPathPattern=e2e"
   },
-
-
   "author": "",
   "license": "ISC",
   "devDependencies": {
