@@ -1,7 +1,7 @@
 /* eslint-disable import/no-extraneous-dependencies */
 import Joi from 'joi';
 import { USERS_API_URL } from './constants';
-import { User } from '../types/user';
+import { User } from '../types';
 
 export const validateUser = (user: User) => ({
   user: {

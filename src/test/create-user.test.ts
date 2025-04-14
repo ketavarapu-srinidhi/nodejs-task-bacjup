@@ -2,7 +2,7 @@
 import request from 'supertest';
 import { USERS_API_HOST, USERS_API_URL } from './constants';
 import { validateUser } from './helpers';
-import { UserPartial } from '../types/user';
+import { UserPartial } from '../types';
 
 describe('POST /api/users', () => {
   test('should create new user', async () => {
