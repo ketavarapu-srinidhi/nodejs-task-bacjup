@@ -8,7 +8,7 @@ import { IncomingMessage, ServerResponse } from 'http';
 import { parse } from 'url';
 import { users } from '../data/users';
 import { User } from '../types/user';
-import { sendResponse } from '../utils/responseHandler';
+import { sendResponse } from '../utils/responseUtils.ts';
 import { v4 as uuidv4 } from 'uuid';
 
 let USERS: User[] = [...users];

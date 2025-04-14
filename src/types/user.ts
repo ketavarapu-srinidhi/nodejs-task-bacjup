@@ -1,26 +1,8 @@
-export type Hobbies = string[]
-
-export type User = {
+export interface User {
   id: string;
-  name: string;
-  email: string;
-  hobbies: Hobbies;
+  hobbies: string[];
 }
 
-export type UserResponse = {
-  user: Omit<User, 'hobbies'>,
-  links: {
-    self: string;
-    hobbies: string;
-  }
+export interface HobbiesUpdateRequest {
+  hobbies: string[];
 }
-
-export type HobbiesResponse = {
-  hobbies: Hobbies,
-  links: {
-    self: string;
-    user: string;
-  }
-}
-
-export type UserPartial = Pick<User, 'name' | 'email'>;
