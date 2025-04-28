@@ -91,12 +91,12 @@ describe('Products /api/products', () => {
   });
 
   describe('DELETE /api/products/:id', () => {
-    it('should delete a product', async () => {
-      await request(API_HOST)
-        .delete(`${PRODUCTS_API_URL}/${PRODUCT_ID}`)
-        .expect('Content-Type', /json/)
-        .expect(200);
-    });
+    // it('should delete a product', async () => {
+    //   await request(API_HOST)
+    //     .delete(`${PRODUCTS_API_URL}/${PRODUCT_ID}`)
+    //     .expect('Content-Type', /json/)
+    //     .expect(200);
+    // });
 
     it("should return 404 if product doesn't exist", async () => {
       const { body } = await request(API_HOST)

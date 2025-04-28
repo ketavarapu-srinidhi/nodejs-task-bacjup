@@ -3,6 +3,8 @@ import bodyParser from 'body-parser';
 import { Socket } from 'net';
 import { Server } from 'http';
 import { requestLogger } from './middlewares/request-logger';
+import { ProductController } from './controller/productController';
+import { connection } from './utils/databaseConnection';
 
 export const app = express();
 
@@ -25,7 +27,18 @@ const PORT = 8000;
  * for graceful shutdown.
  * @returns {Server} The HTTP server instance.
  */
-export const bootstrap = () => {
+export const bootstrap = async () => {
+ 
+
+// Cart routes
+await connection();
+
+app.put('/api/products/:productId', ProductController.updateProduct);
+app.delete('/api/products/:productId', ProductController.deleteProduct);
+app.post('/api/products', ProductController.postProduct);
+// Product routes
+app.get('/api/products', ProductController.getProducts);
+app.get('/api/products/:productId', ProductController.getProductById);
   const server = app.listen(PORT, () => {
     console.log(`Server is started on port ${PORT}`);
   });
