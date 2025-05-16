@@ -10,8 +10,9 @@ export class ProductController {
     
     res.status(200).json({ data: products });
     }
-    catch(error){
-      return res.status(404).json( { error: error } );
+    catch(err){
+      
+      return res.status(404).json( { error: "error in fetching data" } );
     }
    
   };

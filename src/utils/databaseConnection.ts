@@ -10,3 +10,12 @@ export const connection = async () => {
       process.exit(1); 
     }
   };
+
+  export const disconnect = async ()=>{
+    try{
+      await mongoose.connection.close();
+    }
+    catch(err){
+      process.exit(1);
+    }
+  }

@@ -11,7 +11,7 @@ export interface UserEntity {
   password: string;
   role: UserRole,
 }
-
+//ss
 // const user: UserEntity = {
 //   id: '7ed47722-4381-4d60-8619-7cc867e1f7ae',
 //   email: 'admin@admin.admin',
