@@ -1,79 +1,50 @@
+// src/controller/productController.ts
+
 import { Request, Response } from 'express';
 import { ProductService } from '../services/product.service';
- 
+
+const productService = new ProductService();
+
 export class ProductController {
-  // Get all products
-  public static getProducts = async (req: Request, res: Response) => {
-     
-    try{
-    const products =  await ProductService.getAllProducts();
-    
-    res.status(200).json({ data: products });
-    }
-    catch(err){
-      
-      return res.status(404).json( { error: "error in fetching data" } );
-    }
-   
-  };
+  static getProducts(req: Request, res: Response) {
+    const products = productService.getAllProducts();
+    res.json({ data: products });
+  }
 
-  // Get a single product by ID
-  public static getProductById =  async (req: Request, res: Response) => {
+  static getProductById(req: Request, res: Response) {
     const productId = req.params.productId;
-    try{
-    const product =  await ProductService.getProductBy(productId);
-    console.log(product);
-    res.status(200).json({ data: product });
-    }
-    catch(error) {
-      return res.status(404).json( { error: 'Product not found' } );
-    }
-   
-  };
-
-  public static postProduct = async (req: Request, res: Response) => {
-    try{
-    const product = await ProductService.createProduct(req.body);
-    console.log("controller",product);
-    return res.status(201).json({ data: product });
-    }
-    catch(error){
-        return res.status(404).json({ data: null, error: { message: 'No product with such id' } });
-    }
-    
-    
-  };
-
-  
-  public static updateProduct = async (req: Request, res: Response) => {
-    const productId = req.params?.productId;
-    if(!productId){
-        return res.status(404).json({ error: 'Product not found' });
-    }
-    const prod = await ProductService.updateProduct(productId,req.body);
-     console.log("this is controller",prod);
-    if(!prod){
-        return res.status(404).json({ error: 'Product not found' });
-    }
-    else 
-    return res.status(200).json({ data: prod });
-  };
-
-  public static deleteProduct = async (req: Request, res: Response) => {  
-    const productId = req.params?.productId;
-    if(!productId){
-        return res.status(404).json({ error: 'Product not found' });
-    }
-    const isProdDeleted = await ProductService.deleteProduct(productId);
-    if (!isProdDeleted) {
+    const product = productService.getProductBy(productId);
+    if (!product) {
       return res.status(404).json({ error: 'Product not found' });
-    } 
-    else 
-    return res.status(200).json({message:"Product deleted successfully"});
-  };
+    }
+    res.json({ data: product });
+  }
 
+  static createProduct(req: Request, res: Response) {
+    const productData = req.body;
+    if (!productData.title || !productData.description || typeof productData.price !== 'number') {
+      return res.status(400).json({ error: 'Invalid product data' });
+    }
+    const newProduct = productService.createProduct(productData);
+    res.status(201).json({ data: newProduct });
+  }
 
+  static updateProduct(req: Request, res: Response) {
+    const productId = req.params.productId;
+    const productData = req.body;
+    const updatedProduct = productService.updateProduct(productId, productData);
+    if (!updatedProduct) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+    res.json({ data: updatedProduct });
+  }
 
-
-
+  static deleteProduct(req: Request, res: Response) {
+    const productId = req.params.productId;
+    const deleted = productService.deleteProduct(productId);
+    if (!deleted) {
+      return res.status(404).json({ error: 'Product not found' });
+    }
+    res.json({ message: 'Product deleted successfully' });
+  }
 }

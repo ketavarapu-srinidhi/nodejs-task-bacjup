@@ -11,16 +11,16 @@
 
 // Local development
 
-// export const DB_USER = 'node_gmp';
-// export const DB_PASSWORD = 'password123';
-// export const DB_NAME = 'node_gmp';
-// export const DB_HOST = 'localhost';
-// export const DB_PORT = 5432;
+export const DB_USER = 'node_gmp';
+export const DB_PASSWORD = 'password123';
+export const DB_NAME = 'node_gmp';
+export const DB_HOST = 'localhost';
+export const DB_PORT = 5432;
 
 // Autocode
 
-export const DB_USER = 'postgres';
-export const DB_PASSWORD = 'postgres';
-export const DB_NAME = 'postgres';
-export const DB_HOST = 'localhost';
-export const DB_PORT = 5432;
+// export const DB_USER = 'postgres';
+// export const DB_PASSWORD = 'postgres';
+// export const DB_NAME = 'postgres';
+// export const DB_HOST = 'localhost';
+// export const DB_PORT = 5432;

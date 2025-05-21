@@ -3,22 +3,24 @@
   "version": "1.0.0",
   "description": "",
   "main": "dist/index.js",
-  "scripts": {
-    "start:dev": "nodemon ./src/server.ts",
-    "start": "npm run build && ./node_modules/.bin/pm2 start ./dist/src/server.js --name node-js-express-application",
-    "stop": "./node_modules/.bin/pm2 delete node-js-express-application",
-    "build": "mkdir -p dist && cp package.json dist/ && tsc",
-    "test": "jest",
-    "test:module-6-express-app": "jest --testPathPattern=./src/test/module-6-express-app",
-    "test:module-7-nosql": "jest --testPathPattern=./src/test/module-7-nosql",
-    "test:module-8-relational-dbs": "jest --testPathPattern=./src/test/module-8-relational-dbs",
-    "test:module-9-auth": "jest --testPathPattern=./src/test/module-9-auth",
-    "test:module-10-production-ready-app": "jest --testPathPattern=./src/test/module-10-production-ready-app",
-    "pretest": "npm start",
-    "posttest": "npm stop",
-    "lint": "./node_modules/.bin/eslint .",
-    "lint:fix": "npm run lint --fix"
-  },
+"scripts": {
+  "start:dev": "nodemon ./src/server.ts",
+  "start": "npx pm2 start ./dist/src/server.js --name ngmp-4-network-app",
+  "stop": "npx pm2 stop ngmp-4-network-app"
+,
+  "build": "tsc",
+  "test": "jest",
+  "test:module-6-express-app": "jest --testPathPattern=./src/test/module-6-express-app",
+  "test:module-7-nosql": "jest --testPathPattern=./src/test/module-7-nosql",
+  "test:module-8-relational-dbs": "jest --testPathPattern=./src/test/module-8-relational-dbs",
+  "test:module-9-auth": "jest --testPathPattern=./src/test/module-9-auth",
+  "test:module-10-production-ready-app": "jest --testPathPattern=./src/test/module-10-production-ready-app",
+  "pretest": " npm start && ts-node ./src/create-product.ts ",
+  "posttest": "npm stop",
+  "lint": "./node_modules/.bin/eslint .",
+  "lint:fix": "npm run lint --fix"
+},
+
   "author": "",
   "license": "ISC",
   "dependencies": {
@@ -54,10 +56,10 @@
     "jest": "^29.7.0",
     "jest-junit": "^16.0.0",
     "nodemon": "^2.0.20",
-    "pm2": "^5.4.2",
+    "pm2": "^5.4.3",
     "supertest": "^7.0.0",
     "ts-jest": "^29.2.0",
-    "ts-node": "^10.9.1",
+    "ts-node": "^10.9.2",
     "typescript": "^5.7.3"
   }
 }
