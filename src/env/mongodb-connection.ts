@@ -20,7 +20,7 @@
 // Autocode
 
 export const DB_USER = ''; // no user credentials are needed for Autocode
-export const DB_PASSWORD = ''; // same as above
+export const DB_PASSWORD = 'mongo_user_password'; // same as above
 export const DB_NAME = 'admin';
 export const DB_HOST = 'localhost';
 export const DB_PORT = 27017;
