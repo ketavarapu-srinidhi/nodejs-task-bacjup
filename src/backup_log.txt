@@ -1,0 +1,13 @@
+2025-08-25T06:15:55.356Z: FAILED: Command failed: tar -czf "test\destination\backup-2025-08-25T06-15-55-290Z.tar.gz" -C "./test-source/file_1.txt" .
+tar: could not chdir to './test-source/file_1.txt'
+
+
+2025-08-25T06:22:04.540Z: FAILED: Command failed: tar -czf "\test-destination\backup-2025-08-25T06-22-04-485Z.tar.gz" -C "/test-source" .
+tar: could not chdir to '/test-source'
+
+
+2025-08-25T06:22:19.378Z: FAILED: Command failed: tar -czf "\test-destination\backup-2025-08-25T06-22-19-317Z.tar.gz" -C "/test-source" .
+tar: could not chdir to '/test-source'
+
+
+2025-08-25T06:22:39.575Z: SUCCESS: Backup created at test-destination\backup-2025-08-25T06-22-39-519Z.tar.gz, HASH: 995d462952b37ff30bc1a20b187ed90fc5359bcd55ad17c5a4d0fc6b88ca1153
